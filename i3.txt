@@ -1,47 +1,16 @@
-# i3 config with Polybar/Picom
+# i3 config (исправленный)
 # --------------------------------------------
+
+# Обязательные параметры
+font pango:monospace 8
 
 # Модификатор (Win)
-set $mod Mod4
-
-# Терминал и приложения
-bindsym $mod+Return exec kitty
-bindsym $mod+d exec rofi -show drun -theme ~/.config/rofi/launcher.rasi
-bindsym $mod+Shift+d exec rofi -show run
-
-# Окна и рабочие пространства (добавляем больше workspace)
-set $ws1 "1: "
-set $ws2 "2: "
-set $ws3 "3: "
-set $ws4 "4: "
-set $ws5 "5: "
-
-# Переключение между workspace
-bindsym $mod+1 workspace $ws1
-bindsym $mod+2 workspace $ws2
-# ... (аналогично для остальных)
-
-# Polybar (автозапуск)
-exec_always --no-startup-id $HOME/.config/polybar/launch.sh
-
-# Picom (композитор для прозрачности/эффектов)
-exec_always --no-startup-id picom --config ~/.config/picom/picom.conf
-
-# Обои и сервисы
-exec --no-startup-id feh --bg-scale ~/Pictures/wallpaper.jpg
-exec --no-startup-id nm-applet --indicator
-exec --no-startup-id xss-lock -- i3lock -c 000000
-
-# Остальное из базового конфига (ресайз, выход и т.д.)
-# i3 config (minimal)
-# --------------------------------------------
-# Модификатор (Win/Cmd)
 set $mod Mod4
 
 # Терминал
 bindsym $mod+Return exec kitty
 
-# Меню приложений (dmenu/rofi)
+# Меню приложений
 bindsym $mod+d exec rofi -show drun
 
 # Закрыть окно
@@ -57,11 +26,12 @@ mode "resize" {
 }
 bindsym $mod+r mode "resize"
 
-# Рабочие пространства
-set $ws1 "1:"
-set $ws2 "2:"
-set $ws3 "3:"
+# Рабочие пространства (исправленные названия)
+set $ws1 "1:term"
+set $ws2 "2:web"
+set $ws3 "3:files"
 
+# Инициализация рабочих пространств
 workspace $ws1
 workspace $ws2
 workspace $ws3
@@ -76,7 +46,7 @@ bindsym $mod+Shift+1 move container to workspace $ws1
 bindsym $mod+Shift+2 move container to workspace $ws2
 bindsym $mod+Shift+3 move container to workspace $ws3
 
-# Окна
+# Управление окнами
 bindsym $mod+h focus left
 bindsym $mod+j focus down
 bindsym $mod+k focus up
@@ -96,6 +66,6 @@ bindsym $mod+Shift+r restart
 bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Exit i3?' -b 'Poweroff' 'systemctl poweroff' -b 'Reboot' 'systemctl reboot' -b 'Logout' 'i3-msg exit'"
 
 # Автозапуск
-exec --no-startup-id nm-applet --indicator  # Трей NetworkManager
-exec --no-startup-id feh --bg-scale ~/Pictures/wallpaper.jpg  # Обои
-exec --no-startup-id xss-lock -- i3lock  # Блокировка экрана
+exec --no-startup-id nm-applet --indicator
+exec --no-startup-id feh --bg-scale ~/Pictures/wallpaper.jpg
+exec --no-startup-id xss-lock -- i3lock
